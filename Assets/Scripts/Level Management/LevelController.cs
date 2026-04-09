@@ -1,10 +1,11 @@
-using UnityEngine;
 using System;
-using UnityEngine.SceneManagement;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.InputSystem;
 using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.SceneManagement;
 
 public class LevelController : MonoBehaviour
 {
@@ -160,6 +161,7 @@ public class LevelController : MonoBehaviour
         }
 
         respawning = true;
+        InputSystem.DisableAllEnabledActions();
         SceneLoader.LoadLevel(levelName.CurrentLevel());
         PlayerRespawned?.Invoke();
     }
