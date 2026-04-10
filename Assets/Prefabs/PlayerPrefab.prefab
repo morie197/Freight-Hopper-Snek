@@ -148,6 +148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   groundPoundHeld: 0
   jumpHeld: 0
+  playerVCam: {fileID: 3434734436445549621}
 --- !u!114 &1294291225731703508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1019,7 +1020,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3434734436445549622}
   - component: {fileID: 3434734436445549621}
-  - component: {fileID: 3434734436445549620}
   - component: {fileID: 3434734436445549623}
   - component: {fileID: 3434734436445549616}
   m_Layer: 0
@@ -1074,7 +1074,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.777592, y: 1}
+    m_SensorSize: {x: 1, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -1083,22 +1083,6 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 3434734438048784472}
---- !u!114 &3434734436445549620
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3434734436445549627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb7194dc27b9df64c8beca7482ee8e0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerIndex: -1
-  AutoEnableInputs: 1
-  XYAxis: {fileID: 2612102579459232866, guid: 07e76a5f7bd1707499a2522ff63e9750, type: 3}
-  ZAxis: {fileID: 0}
 --- !u!114 &3434734436445549623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3985,7 +3969,7 @@ MonoBehaviour:
   timerValue: {fileID: 3434734437371285167}
   nextMedalTimeValue: {fileID: 3434734438050166298}
   leaderboard: {fileID: 7886061772630217332}
-  speed: 0.75
+  colorChangeSpeed: 0.75
 --- !u!1 &3434734437850515655
 GameObject:
   m_ObjectHideFlags: 0

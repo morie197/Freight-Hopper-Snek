@@ -161,7 +161,6 @@ public class LevelController : MonoBehaviour
         }
 
         respawning = true;
-        InputSystem.DisableAllEnabledActions();
         SceneLoader.LoadLevel(levelName.CurrentLevel());
         PlayerRespawned?.Invoke();
     }

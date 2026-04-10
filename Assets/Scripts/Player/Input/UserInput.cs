@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using Cinemachine;
 public class UserInput : MonoBehaviour
 {
     public InputMaster UserInputMaster => master;
@@ -26,6 +26,9 @@ public class UserInput : MonoBehaviour
 
     [ReadOnly, SerializeField] private bool groundPoundHeld;
     [ReadOnly, SerializeField] private bool jumpHeld;
+
+    [SerializeField] private CinemachineVirtualCamera playerVCam;
+    private CinemachinePOV cinemachinePOV;
     void Awake()
     {
         if (input == null)
@@ -40,6 +43,7 @@ public class UserInput : MonoBehaviour
     }
     void OnEnable()
     {
+        cinemachinePOV = playerVCam.GetCinemachineComponent<CinemachinePOV>();
         master.Player.GroundPound.performed += GroundPoundPressed;
         master.Player.GroundPound.canceled += GroundPoundReleased;
         master.Player.Jump.performed += JumpPressed;
@@ -63,6 +67,10 @@ public class UserInput : MonoBehaviour
     private bool masterEnabled;
     private void Update()
     {
+        Vector2 lookInput = master.Player.Look.ReadValue<Vector2>();
+        cinemachinePOV.m_HorizontalAxis.m_InputAxisValue = lookInput.x * Time.deltaTime;
+        cinemachinePOV.m_VerticalAxis.m_InputAxisValue = lookInput.y * Time.deltaTime;
+
         if (frameCount >= 4)
         {
             master.Enable();
@@ -72,7 +80,6 @@ public class UserInput : MonoBehaviour
             frameCount++;
         }
     }
-
 
     private void GroundPoundPressed(InputAction.CallbackContext context)
     {
